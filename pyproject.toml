@@ -54,6 +54,10 @@ doc = [
 [project.scripts]
 stagpy = "stagpy.__main__:main"
 
+[tool.ruff.lint]
+extend-select = ["ANN", "PYI"]
+ignore = ["ANN401"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 python_files = ["test_*.py"]

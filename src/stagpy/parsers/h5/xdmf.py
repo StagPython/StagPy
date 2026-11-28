@@ -12,7 +12,7 @@ class EndOfXml(Exception):
 
 
 class XmlStream:
-    def __init__(self, filepath: Path):
+    def __init__(self, filepath: Path) -> None:
         self.filepath: Path = filepath
         self._event: str = "end"
         self._elem: ET.Element
