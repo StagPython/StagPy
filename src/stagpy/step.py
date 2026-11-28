@@ -153,7 +153,7 @@ class Geometry:
     @cached_property
     def t_centers(self) -> NDArray[np.float64]:
         """Position of FV centers along x/theta."""
-        return (self.t_walls[:-1] + self.t_walls[1:]) / 2  # type: ignore
+        return (self.t_walls[:-1] + self.t_walls[1:]) / 2
 
     @cached_property
     def p_walls(self) -> NDArray[np.float64]:
@@ -175,7 +175,7 @@ class Geometry:
     @cached_property
     def p_centers(self) -> NDArray[np.float64]:
         """Position of FV centers along y/phi."""
-        return (self.p_walls[:-1] + self.p_walls[1:]) / 2  # type: ignore
+        return (self.p_walls[:-1] + self.p_walls[1:]) / 2
 
     @property
     def z_walls(self) -> NDArray[np.float64]:
@@ -320,7 +320,7 @@ class Fields:
         _, fields = parsed_data
         for fld_name, fld_vals in zip(fld_names, fields):
             meta = self.variables.meta(fld_name)
-            fld = Field(fld_vals, meta.description, meta.dim)
+            fld = Field(fld_vals, meta.description, meta.dim)  # type: ignore
             self.cache.insert(self.step.istep, fld_name, fld)
         return self[name]
 
@@ -501,7 +501,7 @@ class RprofsInstant(Rprofs):
     @cached_property
     def centers(self) -> NDArray[np.float64]:
         """Radial position of cell centers."""
-        return self._rprofs["r"].to_numpy() + self.bounds[0]  # type: ignore
+        return self._rprofs["r"].to_numpy() + self.bounds[0]
 
     @cached_property
     def walls(self) -> NDArray[np.float64]:
@@ -513,7 +513,7 @@ class RprofsInstant(Rprofs):
             # assume walls are mid-way between T-nodes
             # could be T-nodes at center between walls
             centers = self.centers
-            walls: NDArray[np.float64] = (centers[:-1] + centers[1:]) / 2  # type: ignore
+            walls = (centers[:-1] + centers[1:]) / 2
             walls = np.insert(walls, 0, rbot)
             walls = np.append(walls, rtop)
         return walls

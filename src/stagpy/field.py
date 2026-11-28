@@ -75,7 +75,7 @@ def _threed_extract(
         )
     else:
         data = step.fields[var].values[i_x, i_y, i_z, 0]
-    return (xcoord, ycoord), data
+    return (xcoord, ycoord), data  # type: ignore
 
 
 def valid_field_var(var: str) -> bool:
@@ -236,7 +236,7 @@ def plot_scalar(
     # interpolate at cell centers, this should be abstracted by field objects
     # via an "at_cell_centers" method or similar
     if fld.shape[0] > max(step.geom.nxtot, step.geom.nytot):
-        fld: NDArray[np.float64] = (fld[:-1] + fld[1:]) / 2  # type: ignore
+        fld = (fld[:-1] + fld[1:]) / 2
 
     xmin, xmax = f2d.xmesh.min(), f2d.xmesh.max()
     ymin, ymax = f2d.ymesh.min(), f2d.ymesh.max()
@@ -251,7 +251,7 @@ def plot_scalar(
     if axis is None:
         fig, axis = plt.subplots(ncols=1)
     else:
-        fig = axis.get_figure()  # type: ignore
+        fig = axis.get_figure()
 
     if step.sdat.par.get("magma_oceans_in", "evolving_magma_oceans", False):
         rcmb = step.sdat.par.nml["geometry"]["r_cmb"]
@@ -290,7 +290,7 @@ def plot_scalar(
     axis.set_adjustable("box")
     axis.set_xlim(xmin, xmax)
     axis.set_ylim(ymin, ymax)
-    return fig, axis, surf, cbar
+    return fig, axis, surf, cbar  # type: ignore
 
 
 def plot_iso(

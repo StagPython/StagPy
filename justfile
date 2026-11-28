@@ -16,7 +16,7 @@ format:
 
 # check static typing annotations
 typecheck:
-    uv run -- mypy src/ tests/
+    uv run -- ty check
 
 # run test suite
 test:

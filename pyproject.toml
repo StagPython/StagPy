@@ -43,7 +43,7 @@ dev = [
     "pytest>=8.4.2",
     "pytest-cov>=7.0.0",
     "ruff>=0.17.6",
-    "mypy>=1.18.2",
+    "ty>=0.0.112",
     "pandas-stubs>=2.3.2.250926",
 ]
 doc = [
@@ -61,15 +61,3 @@ ignore = ["ANN401"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 python_files = ["test_*.py"]
-
-[tool.mypy]
-disallow_untyped_defs = true
-
-[[tool.mypy.overrides]]
-module = [
-    "f90nml.*",
-    "h5py.*",
-    "mpl_toolkits.*",
-    "scipy.*",
-]
-ignore_missing_imports = true

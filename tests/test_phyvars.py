@@ -8,5 +8,5 @@ def test_dim() -> None:
         phyvars.FIELD.variables.values(), phyvars.RPROF.values(), phyvars.TIME.values()
     )
     for var in allvars:
-        if var.dim != "1":  # type: ignore
-            assert var.dim in phyvars.SCALES  # type: ignore
+        if var.dim != "1":
+            assert var.dim in phyvars.SCALES
