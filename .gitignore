@@ -3,3 +3,5 @@
 __pycache__/
 .coverage
 /uv.lock
+/docs/user-guide/config-opts.md
+/site

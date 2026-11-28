@@ -61,7 +61,7 @@ code, please make sure they pass the tests by running `just`.
 Documentation
 -------------
 
-The StagPy documentation is built with [MkDocs](https://www.mkdocs.org/). To
+The StagPy documentation is built with [zensical](https://zensical.org). To
 build it locally, run:
 
 ```sh title="shell"

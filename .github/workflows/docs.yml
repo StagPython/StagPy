@@ -21,7 +21,7 @@ jobs:
         with:
           python-version: 3.13
       - run: uv sync
-      - run: just mkdocs build --strict -d site
+      - run: just mkdocs build --strict
       - uses: actions/upload-pages-artifact@v5.0.0
         with:
           path: "site/"

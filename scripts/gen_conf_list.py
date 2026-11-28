@@ -5,8 +5,6 @@ from dataclasses import fields
 from pathlib import Path
 from typing import TextIO
 
-import mkdocs_gen_files
-
 import stagpy.config
 
 
@@ -44,9 +42,9 @@ def print_config_list(fd: TextIO) -> None:
             print(f"[{opt}][{ident}] | {entry.doc} | {c_f}", file=fd)
 
 
-full_doc_path = Path("user-guide") / "config-opts.md"
+full_doc_path = Path("docs", "user-guide", "config-opts.md")
 
-with mkdocs_gen_files.open(full_doc_path, "w") as fd:
+with full_doc_path.open("w") as fd:
     print("List of configuration options", file=fd)
     print("===", file=fd)
     print_config_list(fd)

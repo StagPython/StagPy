@@ -22,9 +22,10 @@ typecheck:
 test:
     uv run -- pytest --cov=src/stagpy --cov-report term-missing
 
-# invoke mkdocs with appropriate dependencies
+# invoke zensical with appropriate dependencies
 mkdocs *FLAGS:
-    uv run --group=doc -- mkdocs {{FLAGS}}
+    uv run -- scripts/gen_conf_list.py
+    uv run --group=doc -- zensical {{FLAGS}}
 
 # prepare a new release
 release version:
