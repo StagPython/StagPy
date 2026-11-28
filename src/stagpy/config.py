@@ -8,14 +8,16 @@ interface.
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Dict, Sequence
 
 import loam.parsers as lprs
 from loam.base import ConfigBase, Section, entry
 from loam.collections import MaybeEntry, TupleEntry
 from loam.tools import command_flag, path_entry, switch_opt
+
+# ruff: noqa: RUF009
 
 _indices = TupleEntry(inner_from_toml=lprs.slice_or_int_parser)
 _plots = TupleEntry.wrapping(
@@ -84,7 +86,7 @@ class Scaling(Section):
     ttransit: float = entry(val=1.78e15, in_cli=False, doc="transit time in My")
     time_in_y: bool = switch_opt(True, None, "dimensional time is in year")
     vel_in_cmpy: bool = switch_opt(True, None, "dimensional velocity is in cm/year")
-    factors: Dict[str, str] = entry(
+    factors: dict[str, str] = entry(
         val_factory=lambda: {"s": "M", "m": "k", "Pa": "G"},
         in_cli=False,
         doc="custom factors",
@@ -114,7 +116,7 @@ class FieldSec(Section):
         doc="z-index of slice for 3D fields", in_file=False
     )
     isocolors: Sequence[str] = TupleEntry(str).entry(doc="list of colors for isolines")
-    cmap: Dict[str, str] = entry(
+    cmap: dict[str, str] = entry(
         val_factory=lambda: {
             "T": "RdBu_r",
             "eta": "viridis_r",

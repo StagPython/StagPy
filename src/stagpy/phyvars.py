@@ -18,8 +18,7 @@ from . import error, processing
 from .datatypes import Varf, Varr, Vart
 
 if typing.TYPE_CHECKING:
-    from collections.abc import Mapping
-    from typing import Callable
+    from collections.abc import Callable, Mapping
 
     from .datatypes import Field, Rprof, Tseries
     from .dimensions import Scales

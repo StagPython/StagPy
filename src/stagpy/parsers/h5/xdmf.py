@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from collections.abc import Iterator
+from collections.abc import Generator, Iterator
 from contextlib import contextmanager
 from functools import cached_property
 from pathlib import Path
@@ -22,7 +22,7 @@ class XmlStream:
         return ET.iterparse(str(self.filepath), events=("start", "end"))
 
     def _to_next_start(self) -> ET.Element:
-        for self._event, self._elem in self._cursor:
+        for self._event, self._elem in self._cursor:  # noqa: B020
             if self._event == "start":
                 return self._elem
             self._elem.clear()
@@ -37,7 +37,7 @@ class XmlStream:
 
     def advance(self) -> None:
         """Advance to next "start" event."""
-        self.current  # make sure to be at current "start" event
+        _ = self.current  # make sure to be at current "start" event
         self._to_next_start()
 
     def skip_to_tag(self, tag: str) -> None:
@@ -63,8 +63,8 @@ class XmlStream:
 
     def drop(self) -> None:
         """Discard the current element and its children."""
-        self.current  # make sure to be at current "start" event
-        for self._event, elem in self._cursor:
+        _ = self.current  # make sure to be at current "start" event
+        for self._event, elem in self._cursor:  # noqa: B020
             if self._event == "start":
                 self.drop()
             else:
@@ -72,11 +72,11 @@ class XmlStream:
                 return
 
     @contextmanager
-    def load(self) -> Iterator[ET.Element]:
+    def load(self) -> Generator[ET.Element]:
         """Fully read the current element and its children."""
-        self.current  # make sure to be at current "start" event
+        _ = self.current  # make sure to be at current "start" event
         elem = None
-        for self._event, elem in self._cursor:
+        for self._event, elem in self._cursor:  # noqa: B020
             if self._event == "start":
                 self.load().__enter__()
             else:

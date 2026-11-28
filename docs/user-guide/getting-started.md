@@ -88,14 +88,15 @@ Instantiating and using this class is rather simple:
 
 ```py
 from stagpy.stagyydata import StagyyData
-sdat = StagyyData('path/to/run/')
+
+sdat = StagyyData("path/to/run/")
 
 # absolute vertical velocity profile of last snapshot
-last_v_prof = sdat.snaps[-1].rprof['vzabs'].values
+last_v_prof = sdat.snaps[-1].rprof["vzabs"].values
 
 # temperature field of the 10000th time step
 # (will be None if no snapshot is available at this timestep)
-temp_field = sdat.steps[10000].fields['T'].values
+temp_field = sdat.steps[10000].fields["T"].values
 
 # iterate through snaps 100, 105, 110... up to the last one
 for snap in sdat.snaps[100::5]:

@@ -52,7 +52,7 @@ def _ncores(
         ):
             nns[0] += 1
             nnpb -= 1
-    cpu = lambda icy: icy * nns[0]  # noqa: E731
+    cpu = lambda icy: icy * nns[0]
     if twod is None or "Y" in twod:
         while nnpb > 1 and np.isclose(
             meshes[cpu(nns[1])]["Y"][0, 0, 0],
@@ -61,7 +61,7 @@ def _ncores(
         ):
             nns[1] += 1
             nnpb -= nns[0]
-    cpu = lambda icz: icz * nns[0] * nns[1]  # noqa: E731
+    cpu = lambda icz: icz * nns[0] * nns[1]
     while nnpb > 1 and np.isclose(
         meshes[cpu(nns[2])]["Z"][0, 0, 0],
         meshes[cpu(nns[2] - 1)]["Z"][0, 0, -1],
@@ -249,9 +249,9 @@ def read_geom(xdmf: FieldXmf, snapshot: int) -> dict[str, Any]:
                 all_meshes[-1][coord] = _make_3d(all_meshes[-1][coord], entry.twod)
 
     header["ncs"] = _ncores(all_meshes, entry.twod)
-    header["nts"] = list(
+    header["nts"] = [
         (all_meshes[0]["X"].shape[i] - 1) * header["ncs"][i] for i in range(3)
-    )
+    ]
     header["nts"] = np.array([max(1, val) for val in header["nts"]])
     meshes = _conglomerate_meshes(all_meshes, header)
     if np.any(meshes["Z"][:, :, 0] != 0):

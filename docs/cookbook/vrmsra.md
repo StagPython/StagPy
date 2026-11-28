@@ -16,19 +16,19 @@ from stagpy.stagyydata import StagyyData
 import matplotlib.pyplot as plt
 import numpy as np
 
-pwd = Path('Examples/')
-for folder in pwd.glob('ra-*'):
-    print('In directory', folder)
+pwd = Path("Examples/")
+for folder in pwd.glob("ra-*"):
+    print("In directory", folder)
     sdat = StagyyData(folder)
     # Reference Rayleigh number as a power of ten
-    ra0_log10 = int(np.log10(sdat.par.nml['refstate']['ra0']))
+    ra0_log10 = int(np.log10(sdat.par.nml["refstate"]["ra0"]))
     # vrms time series object
-    vrms = sdat.tseries['Vrms']
+    vrms = sdat.tseries["Vrms"]
     # plot time vs vrms values
-    plt.plot(vrms.time, vrms.values, label=f'$Ra=10^{{{ra0_log10}}}$')
+    plt.plot(vrms.time, vrms.values, label=f"$Ra=10^{{{ra0_log10}}}$")
 
 plt.legend()
-plt.xlabel('Time')
-plt.ylabel('RMS velocity')
-plt.savefig('time-vrms.pdf')
+plt.xlabel("Time")
+plt.ylabel("RMS velocity")
+plt.savefig("time-vrms.pdf")
 ```

@@ -21,14 +21,14 @@ import numpy as np
 ran = []
 nun = []
 
-pwd = Path('Examples')
-for folder in pwd.glob('ra-*'):
-    print('In directory', folder)
+pwd = Path("Examples")
+for folder in pwd.glob("ra-*"):
+    print("In directory", folder)
     sdat = StagyyData(folder)
     # get the value of the Rayleigh number
-    ran.append(sdat.par.nml['refstate']['ra0'])
+    ran.append(sdat.par.nml["refstate"]["ra0"])
     # get the last value of the Nusselt number
-    nun.append(sdat.tseries['Nu_top'].values[-1])
+    nun.append(sdat.tseries["Nu_top"].values[-1])
 
 ran = np.array(ran)
 nun = np.array(nun)
@@ -36,10 +36,10 @@ nun = np.array(nun)
 # sort by Ra#
 indexes = ran.argsort()
 
-plt.loglog(ran[indexes], nun[indexes], 'o--')
-plt.xlabel('Rayleigh number')
-plt.ylabel('Nusselt number')
-plt.savefig('Ra-Nu.pdf')
+plt.loglog(ran[indexes], nun[indexes], "o--")
+plt.xlabel("Rayleigh number")
+plt.ylabel("Nusselt number")
+plt.savefig("Ra-Nu.pdf")
 ```
 
 Note that this particular example is only relevant if the solutions

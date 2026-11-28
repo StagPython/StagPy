@@ -25,7 +25,7 @@ from ._helpers import baredoc
 from .config import Config
 
 if typing.TYPE_CHECKING:
-    from typing import Callable
+    from collections.abc import Callable
 
 
 def _sub(cmd: Callable[[Config], None], *sections: str) -> Subcmd:

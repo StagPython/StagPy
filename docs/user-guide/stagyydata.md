@@ -69,7 +69,7 @@ process every timestep from the 512-th that has temperature and viscosity field
 data available:
 
 ```py
-for step in sdat.steps[512:].filter(fields=['T', 'eta']):
+for step in sdat.steps[512:].filter(fields=["T", "eta"]):
     do_something(step)
 ```
 

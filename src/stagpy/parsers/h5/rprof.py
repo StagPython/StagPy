@@ -29,7 +29,7 @@ def rprof(rproffile: Path) -> tuple[dict[int, DataFrame], DataFrame | None]:
     isteps = []
     data = {}
     with h5py.File(rproffile, "r") as h5f:
-        dnames = sorted(dname for dname in h5f.keys() if dname.startswith("rprof_"))
+        dnames = sorted(dname for dname in h5f if dname.startswith("rprof_"))
         colnames = h5f["names"].asstr()[()]
         for dname in dnames:
             dset = h5f[dname]

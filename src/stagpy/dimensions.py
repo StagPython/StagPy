@@ -20,7 +20,9 @@ if typing.TYPE_CHECKING:
     T = TypeVar("T", float, np.float64, NDArray[np.float64])
 
 
-def apply_factors(data: T, unit: str, scaling: Scaling) -> tuple[T, str]:
+def apply_factors[T: (float, np.float64, NDArray[np.float64])](
+    data: T, unit: str, scaling: Scaling
+) -> tuple[T, str]:
     """Rescale a dimensional quantity according to scaling factors."""
     factor = scaling.factors.get(unit, "")
     if scaling.time_in_y and unit == "s":

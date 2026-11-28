@@ -27,7 +27,7 @@ def all_cmd_field(
     request: FixtureRequest, dir_isnap: tuple[Path, int, int]
 ) -> tuple[str, list[str]]:
     cmd = request.param[0]
-    cmd += " -p={}".format(dir_isnap[0])
+    cmd += f" -p={dir_isnap[0]}"
     expected_files = []
     for expfile in request.param[1]:
         expected_files.append(expfile.format(dir_isnap[1]))
@@ -44,7 +44,7 @@ def all_cmd_rprof(
     request: FixtureRequest, dir_isnap: tuple[Path, int, int]
 ) -> tuple[str, list[str]]:
     cmd = request.param[0]
-    cmd += " -p={}".format(dir_isnap[0])
+    cmd += f" -p={dir_isnap[0]}"
     expected_files = []
     for expfile in request.param[1]:
         expected_files.append(expfile.format(dir_isnap[2]))
@@ -60,7 +60,7 @@ def all_cmd_time(
     request: FixtureRequest, dir_isnap: tuple[str, int, int]
 ) -> tuple[str, list[str]]:
     cmd = request.param[0]
-    cmd += " -p={}".format(dir_isnap[0])
+    cmd += f" -p={dir_isnap[0]}"
     return cmd, request.param[1]
 
 
@@ -81,7 +81,7 @@ def all_cmd_plates(
     request: FixtureRequest, dir_isnap: tuple[str, int, int]
 ) -> tuple[str, list[str]]:
     cmd = request.param[0]
-    cmd += " -p={}".format(dir_isnap[0])
+    cmd += f" -p={dir_isnap[0]}"
     expected_files = []
     for expfile in request.param[1]:
         expected_files.append(expfile.format(dir_isnap[1]))
@@ -89,7 +89,7 @@ def all_cmd_plates(
 
 
 def helper_test_cli(all_cmd: tuple[str, list[str]], tmp: Path) -> None:
-    subprocess.run(all_cmd[0] + " -n={}/stagpy".format(tmp), shell=True)
+    subprocess.run(all_cmd[0] + f" -n={tmp}/stagpy", shell=True, check=True)
     produced_files = sorted(tmp.iterdir())
     expected_files = [tmp / expfile for expfile in sorted(all_cmd[1])]
     assert produced_files == expected_files
@@ -112,6 +112,8 @@ def test_plates_cli(all_cmd_plates: tuple[str, list[str]], tmp_path: Path) -> No
 
 
 def test_err_cli() -> None:
-    subp = subprocess.run("stagpy field", shell=True, stderr=subprocess.PIPE)
+    subp = subprocess.run(
+        "stagpy field", shell=True, stderr=subprocess.PIPE, check=False
+    )
     reg = re.compile(rb"^Oops!.*\nPlease.*\n\nNoParFileError.*$")
     assert reg.match(subp.stderr)

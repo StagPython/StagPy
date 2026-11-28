@@ -203,7 +203,7 @@ def refstate(
                     systems.append([])
             elif line.startswith("z"):
                 systems[isystem].append(_clean_names_refstate(line.split()))
-            elif line.startswith("ADIABAT") or line.startswith("COMBINED"):
+            elif line.startswith(("ADIABAT", "COMBINED")):
                 line = line.partition(":")[-1]
                 adiabats.append(_clean_names_refstate(line.split()))
     nprofs = sum(map(len, systems)) + len(adiabats)

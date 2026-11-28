@@ -265,14 +265,14 @@ def plot_scalar(
         axis.add_patch(psurf)
         axis.add_patch(cmb)
 
-    extra_opts = dict(
-        cmap=conf.field.cmap.get(var),
-        vmin=conf.plot.vmin,
-        vmax=conf.plot.vmax,
-        norm=mpl_colors.LogNorm() if var == "eta" else None,
-        rasterized=conf.plot.raster,
-        shading="flat",
-    )
+    extra_opts = {
+        "cmap": conf.field.cmap.get(var),
+        "vmin": conf.plot.vmin,
+        "vmax": conf.plot.vmax,
+        "norm": mpl_colors.LogNorm() if var == "eta" else None,
+        "rasterized": conf.plot.raster,
+        "shading": "flat",
+    }
     extra_opts.update(extra)
     surf = axis.pcolormesh(f2d.xmesh, f2d.ymesh, fld, **extra_opts)  # type: ignore
 
@@ -323,7 +323,7 @@ def plot_iso(
 
     if conf.field.shift:
         fld = np.roll(fld, conf.field.shift, axis=0)
-    extra_opts: dict[str, Any] = dict(linewidths=1)
+    extra_opts: dict[str, Any] = {"linewidths": 1}
     if "cmap" not in extra and conf.field.isocolors:
         extra_opts["colors"] = conf.field.isocolors
     elif "colors" not in extra:
@@ -400,7 +400,7 @@ def cmd(conf: Config) -> None:
     if conf.plot.cminmax:
         conf.plot.vmin = None
         conf.plot.vmax = None
-        sovs = set(slov[0] for plov in lovs for slov in plov)
+        sovs = {slov[0] for plov in lovs for slov in plov}
         minmax = _findminmax(view, sovs)
     for step in view.filter(snap=True):
         for vfig in lovs:
@@ -413,7 +413,7 @@ def cmd(conf: Config) -> None:
                     continue
                 opts: dict[str, Any] = {}
                 if var[0] in minmax:
-                    opts = dict(vmin=minmax[var[0]][0], vmax=minmax[var[0]][1])
+                    opts = {"vmin": minmax[var[0]][0], "vmax": minmax[var[0]][1]}
                 plot_scalar(step, var[0], axis=axis, conf=conf, **opts)
                 if len(var) == 2:
                     if valid_field_var(var[1]):

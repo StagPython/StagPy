@@ -21,8 +21,8 @@ from .datatypes import Field, Rprof, Varr
 from .dimensions import Scales
 
 if typing.TYPE_CHECKING:
-    from collections.abc import Mapping
-    from typing import Any, Callable, NoReturn
+    from collections.abc import Callable, Mapping
+    from typing import Any, NoReturn
 
     from numpy.typing import NDArray
     from pandas import DataFrame, Series

@@ -136,7 +136,7 @@ def _plot_plate_limits_field(axis: Axes, snap: Step, conf: Config) -> None:
             "",
             xy=p_beg,
             xytext=p_end,
-            arrowprops=dict(facecolor="red", shrink=0.05),
+            arrowprops={"facecolor": "red", "shrink": 0.05},
             annotation_clip=False,
         )
     for iridge in iridges:
@@ -145,7 +145,7 @@ def _plot_plate_limits_field(axis: Axes, snap: Step, conf: Config) -> None:
             "",
             xy=p_beg,
             xytext=p_end,
-            arrowprops=dict(facecolor="green", shrink=0.05),
+            arrowprops={"facecolor": "green", "shrink": 0.05},
             annotation_clip=False,
         )
 
@@ -318,20 +318,10 @@ def _write_trench_diagnostics(
         distance_subd.append(angdistance[i_closest])
 
     # writing the output into a file, all time steps are in one file
-    for isubd in range(len(trenches)):
-        fid.write(
-            "%6.0f %11.7f %11.3f %10.6f %10.6f %10.6f %10.6f %11.3f\n"
-            % (
-                step.isnap,
-                step.time,
-                time,
-                trenches[isubd],
-                v_trenches[isubd],
-                distance_subd[isubd],
-                ph_cont_subd[isubd],
-                agetrenches[isubd],
-            )
-        )
+    fid.writelines(
+        f"{step.isnap:6.0f} {step.time:11.7f} {time:11.3f} {trenches[isubd]:10.6f} {v_trenches[isubd]:10.6f} {distance_subd[isubd]:10.6f} {ph_cont_subd[isubd]:10.6f} {agetrenches[isubd]:11.3f}\n"
+        for isubd in range(len(trenches))
+    )
 
 
 def plot_scalar_field(

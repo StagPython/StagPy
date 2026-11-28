@@ -17,8 +17,7 @@ from .config import CONFIG_LOCAL, Config
 from .stagyydata import StagyyData, _sdat_from_conf
 
 if typing.TYPE_CHECKING:
-    from collections.abc import Iterable, Mapping
-    from typing import Callable
+    from collections.abc import Callable, Iterable, Mapping
 
     from loam.base import Section
 
@@ -33,11 +32,11 @@ def info_cmd(conf: Config) -> None:
     lstep = sdat.steps[-1]
     print(f"StagYY run in {sdat.path}")
     if lsnap.geom.threed:
-        dimension = "{0.nxtot} x {0.nytot} x {0.nztot}".format(lsnap.geom)
+        dimension = f"{lsnap.geom.nxtot} x {lsnap.geom.nytot} x {lsnap.geom.nztot}"
     elif lsnap.geom.twod_xz:
-        dimension = "{0.nxtot} x {0.nztot}".format(lsnap.geom)
+        dimension = f"{lsnap.geom.nxtot} x {lsnap.geom.nztot}"
     else:
-        dimension = "{0.nytot} x {0.nztot}".format(lsnap.geom)
+        dimension = f"{lsnap.geom.nytot} x {lsnap.geom.nztot}"
     if lsnap.geom.cartesian:
         print("Cartesian", dimension)
     elif lsnap.geom.cylindrical:

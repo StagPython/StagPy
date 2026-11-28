@@ -26,16 +26,15 @@ from .parsers.h5.tracers import TracersXmf
 from .step import Step
 
 if typing.TYPE_CHECKING:
-    from collections.abc import Iterable, Iterator, Sequence
+    from collections.abc import Callable, Iterable, Iterator, Sequence
     from os import PathLike
-    from typing import Callable, TypeAlias
 
     from numpy.typing import NDArray
     from pandas import DataFrame, Series
 
     from .config import Core
 
-    StepIndex: TypeAlias = int | slice
+    type StepIndex = int | slice
 
 
 @typing.overload
@@ -782,9 +781,9 @@ class StagyyData:
         Returns:
             the set of output files available for this snapshot number.
         """
-        possible_files = set(
+        possible_files = {
             self.par.legacy_output(fstem, isnap) for fstem in phyvars.FIELD.legacy_files
-        )
+        }
         return possible_files & self._files
 
     @cached_property

@@ -21,5 +21,5 @@ def test_info_cmd(capsys: CaptureFixture, example_dir: Path) -> None:
 def test_version_cmd(capsys: CaptureFixture) -> None:
     commands.version_cmd(Config.default_())
     output = capsys.readouterr()
-    expected = "stagpy version: {}\n".format(__version__)
+    expected = f"stagpy version: {__version__}\n"
     assert output.out == expected
