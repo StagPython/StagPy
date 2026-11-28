@@ -11,11 +11,9 @@ import f90nml
 from .error import NoParFileError
 
 if typing.TYPE_CHECKING:
-    from typing import Any, TypeVar
+    from typing import Any
 
     from f90nml.namelist import Namelist
-
-    T = TypeVar("T")
 
 
 @dataclass(frozen=True)
@@ -76,7 +74,7 @@ class StagyyPar:
                 par_main._update(StagyyPar._from_file(outfile))
         return par_main
 
-    def get(self, section: str, option: str, default: T) -> Any | T:
+    def get[T](self, section: str, option: str, default: T) -> Any | T:
         sec = self.nml.get(section, {})
         return sec.get(option, default)
 

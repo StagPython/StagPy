@@ -10,14 +10,10 @@ from . import phyvars
 from .config import Scaling
 
 if typing.TYPE_CHECKING:
-    from typing import TypeVar
-
     from numpy.typing import NDArray
 
     from .parfile import StagyyPar
     from .stagyydata import StagyyData
-
-    T = TypeVar("T", float, np.float64, NDArray[np.float64])
 
 
 def apply_factors[T: (float, np.float64, NDArray[np.float64])](
@@ -47,7 +43,9 @@ class Scales:
     def par(self) -> StagyyPar:
         return self.sdat.par
 
-    def make_dimensional(self, data: T, unit: str, scaling: Scaling) -> tuple[T, str]:
+    def make_dimensional[T: (float, np.float64, NDArray[np.float64])](
+        self, data: T, unit: str, scaling: Scaling
+    ) -> tuple[T, str]:
         """Scale quantity to obtain dimensional quantity."""
         if self.par.get("switches", "dimensional_units", True) or unit == "1":
             return data, ""
