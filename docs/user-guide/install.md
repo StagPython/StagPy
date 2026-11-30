@@ -32,37 +32,22 @@ Installation in a uv managed environment
 
 A convenient way to use StagPy in script is by leveraging uv environments.
 
-With the following (setting versions as desired for your project):
-
-```toml title="pyproject.toml"
-[project]
-name = "my-project"
-version = "0.1.0"
-requires-python = ">=3.12"
-dependencies = [
-    "stagpy~=0.23.0",
-]
-```
-
-You can then run a script using `stagpy`, for example:
-
-```py title="my_script.py"
-import stagpy
-
-print(stagpy.__version__)
-```
-
-with the following command
-
+For a fully-fledged project, you can add StagPy as a dependency
+to your `pyproject.toml` with
 ```sh title="shell"
-uv run my_script.py
+uv add stagpy
 ```
 
-You can run any arbitrary command via uv, including `stagpy`
-itself:
-
+For a standalone script, say `script.py`, you can leverage [PEP723
+metadata](https://peps.python.org/pep-0723/):
 ```sh title="shell"
-uv run -- stagpy version
+uv add stagpy --script=script.py
+uv run --script script.py  # uv will automatically resolve dependencies
+```
+
+For convenience, you can add the following shebang to your script:
+```py title="script.py"
+#!/usr/bin/env -S uv run --script
 ```
 
 
