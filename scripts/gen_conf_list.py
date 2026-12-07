@@ -1,17 +1,13 @@
 """Generate list of configuration options."""
 
-import importlib
 from dataclasses import fields
 from pathlib import Path
 from typing import TextIO
 
-import stagpy.config
+from stagpy.config import Config
 
 
 def print_config_list(fd: TextIO) -> None:
-    importlib.reload(stagpy.config)
-    from stagpy.config import Config
-
     print("Run the following to create a local config file `.stagpy.toml`", file=fd)
     print('```sh title="shell"', file=fd)
     print("stagpy config --create", file=fd)
